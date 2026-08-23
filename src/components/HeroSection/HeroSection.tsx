@@ -5,11 +5,13 @@ import css from "./HeroSection.module.css";
 import Modal from "../Modal/Modal";
 import BookingForm from "../BookingForm/BookingForm";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 export default function HeroSection() {
   const [isOpen, setIsOpen] = useState(false);
   const t = useTranslations("Hero");
+
+  const locale = useLocale()
 
   const closeModal = () => setIsOpen(false);
 
@@ -22,7 +24,9 @@ export default function HeroSection() {
               <h1 className={css.heroTitle}>
                 <span className={css.titleSpan}>{t('title')}</span>
                 <br />
+                <span className={`${css.titleSpan} ${locale === "de" ? css.titleSpanDe : ""}`}>  
                 {t("titleAccent")}
+                </span>
               </h1>
               <h3 className={css.heroSubTitle}>
                 {t("subtitle")}

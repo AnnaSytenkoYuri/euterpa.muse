@@ -103,10 +103,10 @@ export default function Footer() {
                     <h3 className={css.deskContsctsTitle}>{t("contacts")}</h3>
                     <ul className={css.menuList}>
                       <li className={css.contactsItem}>
-                        <a href="mailto:email@email.com">email@email.com</a>
+                        <a href="mailto:email@email.com">tetyana.mak@icloud.com</a>
                       </li>
                       <li className={css.contactsItem}>
-                        <a href="tel:+49 65756344328">+49 65756344328</a>
+                        <a href="tel:+49 65756344328">+49 15115500721</a>
                       </li>
                       <li className={css.contactsItem}>
                         <a
@@ -114,7 +114,7 @@ export default function Footer() {
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          Ebern, Strasse 52
+                          Deutschland, Bamberg 135
                         </a>
                       </li>
                     </ul>

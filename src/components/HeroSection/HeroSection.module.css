@@ -1,122 +1,162 @@
 .heroSection {
-  padding-top: 80px;
-  padding-bottom: 77px;
+  min-height: 100svh;
+  padding-top: clamp(48px, 8vh, 80px);
+  padding-bottom: clamp(48px, 8vh, 80px);
 }
+
 .heroContent {
+  width: 100%;
   max-width: 520px;
+  margin: 0 auto;
 }
+
 .heroTitle {
   font-weight: 400;
-  font-size: clamp(28px, 5vw, 82px);
+
+  font-size: clamp(46px, 14vw, 64px);
+  line-height: 0.95;
+
   text-align: center;
   text-transform: uppercase;
+
   color: rgba(255, 255, 255, 0.7);
-  margin-bottom: 7px;
+
+  margin-bottom: clamp(6px, 1.5vw, 10px);
 }
+
 .titleSpan {
+  display: block;
+
   font-weight: 500;
-  font-size: clamp(74px, 10vw, 119px);
+
+  font-size: clamp(30px, 9vw, 42px);
+  line-height: 1.05;
+
   text-align: center;
   text-transform: uppercase;
+
   color: #fff;
-  margin-bottom: 7px;
+
+  /* margin-bottom: clamp(18px, 5vw, 28px); */
+}
+
+.titleSpanDe {
+  font-size: clamp(27px, 7.2vw, 36px);
 }
 
 .heroSubTitle {
   font-weight: 500;
-  font-size: clamp(14px, 2vw, 24px);
+
+  font-size: clamp(14px, 4vw, 18px);
+  line-height: 1.3;
+
   text-align: center;
   text-transform: capitalize;
+
   color: rgba(255, 255, 255, 0.9);
-  margin-bottom: 31px;
+
+  margin-bottom: clamp(20px, 5vw, 30px);
 }
+
 .heroText {
+  max-width: 350px;
+
+  margin: 0 auto clamp(36px, 8vh, 64px);
+
   font-weight: 500;
-  font-size: clamp(12px, 1.4vw, 16px);
+
+  font-size: clamp(13px, 3.5vw, 16px);
+  line-height: 1.45;
+
   text-align: center;
+
   color: rgba(255, 255, 255, 0.8);
-  margin-bottom: 150px;
 }
+
 .heroButtons {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 25px;
+
+  gap: clamp(14px, 4vw, 22px);
 }
+
+.heroBtnFrst,
+.heroBtnSec {
+  width: min(100%, 230px);
+  min-height: 46px;
+
+  font-size: 14px;
+}
+
 .heroBtnFrst {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
+
   border-radius: 15px;
+
   background-color: var(--hero-button-bg);
   color: var(--hero-button-text);
-  width: 207px;
-  height: 45px;
-  font-weight: 600;
-  font-size: 14px;
-  text-transform: uppercase;
-}
 
-.heroBtnSec:hover svg {
-  color: #fdfdfd;
-  transform: translateX(4px);
+  font-weight: 600;
+  text-transform: uppercase;
 }
 
 .heroBtnSec {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 200px;
-  height: 45px;
+
   border-radius: 15px;
   border: 0.5px solid rgba(253, 253, 253, 0.7);
+
   background: transparent;
+
   font-weight: 600;
-  font-size: 14px;
   text-transform: uppercase;
+
   color: rgba(255, 255, 255, 0.8);
 }
-
-.heroBtnFrst:hover,
-.heroBtnFrst:focus {
-  color: var(--hero-button-hover-text);
-  background-color: var(--hero-button-hover-bg);
-  transition: 0.3s ease;
-}
-
-.heroBtnSec:hover,
-.heroBtnSec:focus {
-  color: #fff;
-  background-color: #1b1d20;
-  transition: 0.3s ease;
-  border: none;
-}
-
 @media (min-width: 768px) {
   .heroSection {
-    padding-top: 120px;
-    padding-bottom: 120px;
-    min-height: 100vh;
+    padding-top: clamp(80px, 10vh, 120px);
+    padding-bottom: clamp(80px, 10vh, 120px);
+
+    min-height: 100svh;
   }
+
   .heroContent {
-    min-width: 700px;
+    max-width: 700px;
   }
+
+  .heroTitle {
+    font-size: clamp(60px, 9vw, 82px);
+  }
+
+  .titleSpan {
+    font-size: clamp(40px, 6vw, 56px);
+  }
+
   .heroSubTitle {
-    margin-bottom: 70px;
+    font-size: clamp(18px, 2.5vw, 24px);
+  }
+
+  .heroText {
+    max-width: 520px;
+    margin-bottom: 50px;
   }
 
   .heroButtons {
     flex-direction: row;
     justify-content: center;
   }
-  .heroBtnFrst {
-    width: 247px;
-    height: 54px;
-  }
+
+  .heroBtnFrst,
   .heroBtnSec {
     width: 240px;
-    height: 54px;
+    min-height: 54px;
   }
 }
 
@@ -127,6 +167,8 @@
   }
 
   .heroContent {
+    max-width: none;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -137,13 +179,13 @@
   }
 
   .heroTitle {
-    font-size: 64px;
-    margin-bottom: 10px;
+    font-size: clamp(56px, 4.5vw, 72px);
     text-align: left;
     white-space: nowrap;
   }
+
   .titleSpan {
-    font-size: 64px;
+    font-size: clamp(56px, 4.5vw, 72px);
     text-align: left;
   }
 
@@ -151,14 +193,16 @@
     margin-bottom: 25px;
     text-align: left;
   }
+
   .heroText {
-    margin-bottom: 65px;
+    max-width: 520px;
+    margin: 0 0 65px;
+
     text-align: left;
   }
+
   .heroButtons {
-    display: inline-flex;
-    flex-direction: row;
-    gap: 57px;
     justify-content: flex-start;
+    gap: 40px;
   }
 }
