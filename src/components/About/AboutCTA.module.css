@@ -5,10 +5,12 @@
 
 .title {
   font-weight: 600;
-  font-size: 32px;
+  font-size: clamp(32px, 9vw, 48px);
   color: var(--text-primary);
   text-align: center;
-  margin-bottom: 17px;
+  margin: 0 auto 17px;
+  line-height: 1.1;
+  max-width: 360px;
 }
 
 .text {
@@ -37,20 +39,18 @@
 
 .bookBtn:hover,
 .bookBtn:focus {
-  background-color: var(--button-hover-bg);
+  background-color: var(--button-hover);
   color: var(--button-hover-text);
   transition: 0.3s ease;
 }
-@media (min-width: 768px) {
+/* @media (min-width: 768px) {
   .section {
     padding-top: 120px;
-    padding-bottom: 120px;
   }
-}
+} */
 
 @media (min-width: 1440px) {
   .section {
     padding-top: 120px;
-    padding-bottom: 90px;
   }
 }

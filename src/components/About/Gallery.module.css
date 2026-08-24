@@ -95,6 +95,10 @@
 }
 
 @media (min-width: 1440px) {
+
+  .gallerySection {
+    padding-top: 120px;
+  }
   .title {
     text-align: left;
   }
