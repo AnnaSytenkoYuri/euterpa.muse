@@ -25,6 +25,7 @@ interface BookingFormProps {
 
 export default function BookingForm({ onClose }: BookingFormProps) {
   const [isSuccess, setIsSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const t = useTranslations("BookingForm");
   
   const translatedLessonOptions = lessonOptions.map((option) => ({
@@ -61,22 +62,39 @@ export default function BookingForm({ onClose }: BookingFormProps) {
   });
 
   const onSubmit = async (data: BookingFormInput) => {
-    const response = await fetch("/api/booking", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(data),
-    });
-    const result = await response.json();
-    if (!response.ok) {
-      throw new Error(result.message);
-    }
+    setSubmitError(null);
 
-    setIsSuccess(true);
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-    reset();
-    onClose();
+    try {
+      const response = await fetch("/api/booking", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+
+      let result: { success?: boolean } | null = null;
+
+      try {
+        result = await response.json();
+      } catch {
+        setSubmitError(t("submitError"));
+        return;
+      }
+
+      if (!response.ok || result?.success !== true) {
+        setSubmitError(t("submitError"));
+        return;
+      }
+
+      setSubmitError(null);
+      setIsSuccess(true);
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      reset();
+      onClose();
+    } catch {
+      setSubmitError(t("submitError"));
+    }
   };
 
   useEffect(() => {
@@ -212,6 +230,11 @@ export default function BookingForm({ onClose }: BookingFormProps) {
           />
         </div>
 
+        {submitError && !isSuccess && (
+          <p className={css.error} role="alert">
+            {submitError}
+          </p>
+        )}
         {isSuccess && (
           <div className={css.success}>
             <p className={css.successTitle}>✓ {t("successTitle")}</p>

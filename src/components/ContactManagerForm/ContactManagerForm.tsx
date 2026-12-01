@@ -8,7 +8,7 @@ import {
   PerformanceRequestInput,
   performanceRequestSchema,
 } from "@/validation/performanceRequestSchema";
-import Link from "next/link";
+import { Link } from "../../../i18n/navigation";
 import { useEffect, useState } from "react";
 
 interface ContactManagerFormProps {
@@ -19,6 +19,7 @@ export default function ContactManagerForm({
   onClose,
 }: ContactManagerFormProps) {
   const [isSuccess, setIsSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {
     register,
@@ -40,6 +41,8 @@ export default function ContactManagerForm({
   const t = useTranslations("PerformanceRequestForm");
 
   const onSubmit = async (data: PerformanceRequestInput) => {
+    setSubmitError(null);
+
     try {
       const response = await fetch("/api/performance-request", {
         method: "POST",
@@ -49,21 +52,28 @@ export default function ContactManagerForm({
         body: JSON.stringify(data),
       });
 
-      const result = await response.json();
+      let result: { success?: boolean } | null = null;
 
-      if (!response.ok) {
-        throw new Error(result.message || "Failed to send request.");
+      try {
+        result = await response.json();
+      } catch {
+        setSubmitError(t("submitError"));
+        return;
       }
 
-      console.log("Success:", result);
+      if (!response.ok || result?.success !== true) {
+        setSubmitError(t("submitError"));
+        return;
+      }
 
+      setSubmitError(null);
       setIsSuccess(true);
       await new Promise((resolve) => setTimeout(resolve, 2000));
       reset();
 
       onClose();
-    } catch (error) {
-      console.error("Submit error:", error);
+    } catch {
+      setSubmitError(t("submitError"));
     }
   };
   useEffect(() => {
@@ -113,6 +123,11 @@ export default function ContactManagerForm({
           />
         </div>
 
+        {submitError && !isSuccess && (
+          <p className={css.error} role="alert">
+            {submitError}
+          </p>
+        )}
         {isSuccess && (
           <div className={css.success}>
             <p className={css.successTitle}>✓ {t("successTitle")}</p>

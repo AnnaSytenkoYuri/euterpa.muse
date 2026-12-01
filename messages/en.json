@@ -148,6 +148,7 @@
 
     "successTitle": "Booking request sent successfully!",
     "successText": "Thank you for your booking. I'll contact you as soon as possible to confirm your lesson.",
+    "submitError": "We couldn't send your request. Please try again.",
 
     "sending": "Sending...",
     "bookNow": "Book now",
@@ -267,7 +268,8 @@
     "policyBefore": "By clicking “Send request”, you agree to our",
     "privacyPolicy": "Privacy Policy",
     "successTitle": "Request sent successfully!",
-    "successText": "Thank you for contacting us. Our manager will get in touch with you shortly to discuss the details."
+    "successText": "Thank you for contacting us. Our manager will get in touch with you shortly to discuss the details.",
+    "submitError": "We couldn't send your request. Please try again."
   },
   "LessonPricing": {
   "upTitle": "Vocal lessons",

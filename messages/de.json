@@ -147,6 +147,7 @@
 
     "successTitle": "Deine Buchungsanfrage wurde erfolgreich gesendet!",
     "successText": "Vielen Dank für deine Buchung. Ich melde mich so schnell wie möglich bei dir, um deinen Unterricht zu bestätigen.",
+    "submitError": "Deine Anfrage konnte nicht gesendet werden. Bitte versuche es erneut.",
 
     "sending": "Wird gesendet...",
     "bookNow": "Jetzt buchen",
@@ -264,7 +265,8 @@
     "policyBefore": "Mit dem Klick auf „Anfrage senden“ stimmst du unserer",
     "privacyPolicy": "Datenschutzerklärung",
     "successTitle": "Anfrage erfolgreich gesendet!",
-    "successText": "Vielen Dank für deine Anfrage. Unser Management wird sich in Kürze bei dir melden, um die Details zu besprechen."
+    "successText": "Vielen Dank für deine Anfrage. Unser Management wird sich in Kürze bei dir melden, um die Details zu besprechen.",
+    "submitError": "Deine Anfrage konnte nicht gesendet werden. Bitte versuche es erneut."
   },
   "LessonPricing": {
   "upTitle": "Gesangsunterricht",
