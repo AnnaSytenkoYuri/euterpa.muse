@@ -9,7 +9,8 @@ import {
   BookingFormInput,
   bookingSchema,
 } from "../../validation/bookingFormSchema";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
+import type { BaseSyntheticEvent } from "react";
 import DatePicker from "../DatePicker/DatePicker";
 import {
   lessonOptions,
@@ -26,6 +27,7 @@ interface BookingFormProps {
 export default function BookingForm({ onClose }: BookingFormProps) {
   const [isSuccess, setIsSuccess] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const websiteId = useId();
   const t = useTranslations("BookingForm");
   
   const translatedLessonOptions = lessonOptions.map((option) => ({
@@ -61,8 +63,12 @@ export default function BookingForm({ onClose }: BookingFormProps) {
     },
   });
 
-  const onSubmit = async (data: BookingFormInput) => {
+  const onSubmit = async (data: BookingFormInput, event?: BaseSyntheticEvent) => {
     setSubmitError(null);
+    const websiteField = event?.target instanceof HTMLFormElement
+      ? event.target.elements.namedItem("website")
+      : null;
+    const website = websiteField instanceof HTMLInputElement ? websiteField.value : "";
 
     try {
       const response = await fetch("/api/booking", {
@@ -70,7 +76,10 @@ export default function BookingForm({ onClose }: BookingFormProps) {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify({
+          ...data,
+          website,
+        }),
       });
 
       let result: { success?: boolean } | null = null;
@@ -91,6 +100,9 @@ export default function BookingForm({ onClose }: BookingFormProps) {
       setIsSuccess(true);
       await new Promise((resolve) => setTimeout(resolve, 2000));
       reset();
+      if (websiteField instanceof HTMLInputElement) {
+        websiteField.value = "";
+      }
       onClose();
     } catch {
       setSubmitError(t("submitError"));
@@ -110,6 +122,21 @@ export default function BookingForm({ onClose }: BookingFormProps) {
         <p className={css.description}>{t("subtitle")}</p>
       </header>
       <form className={css.form} onSubmit={handleSubmit(onSubmit)}>
+        <div className={css.website} aria-hidden="true">
+          <label htmlFor={websiteId}>Website</label>
+          <input
+            id={websiteId}
+            name="website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            defaultValue=""
+            data-1p-ignore="true"
+            data-lpignore="true"
+          />
+        </div>
         <div className={css.inputGroup}>
           {/* <label htmlFor="name"></label> */}
           <input

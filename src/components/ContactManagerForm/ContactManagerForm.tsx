@@ -9,7 +9,8 @@ import {
   performanceRequestSchema,
 } from "@/validation/performanceRequestSchema";
 import { Link } from "../../../i18n/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
+import type { BaseSyntheticEvent } from "react";
 
 interface ContactManagerFormProps {
   onClose: () => void;
@@ -20,6 +21,7 @@ export default function ContactManagerForm({
 }: ContactManagerFormProps) {
   const [isSuccess, setIsSuccess] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const websiteId = useId();
 
   const {
     register,
@@ -40,8 +42,15 @@ export default function ContactManagerForm({
 
   const t = useTranslations("PerformanceRequestForm");
 
-  const onSubmit = async (data: PerformanceRequestInput) => {
+  const onSubmit = async (
+    data: PerformanceRequestInput,
+    event?: BaseSyntheticEvent,
+  ) => {
     setSubmitError(null);
+    const websiteField = event?.target instanceof HTMLFormElement
+      ? event.target.elements.namedItem("website")
+      : null;
+    const website = websiteField instanceof HTMLInputElement ? websiteField.value : "";
 
     try {
       const response = await fetch("/api/performance-request", {
@@ -49,7 +58,10 @@ export default function ContactManagerForm({
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify({
+          ...data,
+          website,
+        }),
       });
 
       let result: { success?: boolean } | null = null;
@@ -70,6 +82,9 @@ export default function ContactManagerForm({
       setIsSuccess(true);
       await new Promise((resolve) => setTimeout(resolve, 2000));
       reset();
+      if (websiteField instanceof HTMLInputElement) {
+        websiteField.value = "";
+      }
 
       onClose();
     } catch {
@@ -87,6 +102,21 @@ export default function ContactManagerForm({
       <p className={css.description}>{t("description")}</p>
 
       <form onSubmit={handleSubmit(onSubmit)}>
+        <div className={css.website} aria-hidden="true">
+          <label htmlFor={websiteId}>Website</label>
+          <input
+            id={websiteId}
+            name="website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            defaultValue=""
+            data-1p-ignore="true"
+            data-lpignore="true"
+          />
+        </div>
         <div className={css.field}>
           <input
             {...register("name")}

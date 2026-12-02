@@ -1,14 +1,32 @@
 import { NextResponse } from "next/server";
 
-import { performanceRequestSchema } from "@/validation/performanceRequestSchema";
+import { performanceRequestApiSchema } from "@/validation/performanceRequestSchema";
 import { resend } from "@/lib/resend";
+import { readJsonBody } from "@/lib/readJsonBody";
+import { enforceRateLimit } from "@/lib/rateLimit";
+import { isHoneypotFilled } from "@/lib/honeypot";
+import { rejectUnallowedOrigin } from "@/lib/allowedOrigin";
 import { PerformanceRequestEmail } from "@/emails/PerformanceRequestEmail";
 
 export async function POST(request: Request) {
-  try {
-    const body = await request.json();
+  const originRejection = rejectUnallowedOrigin(request);
 
-    const result = performanceRequestSchema.safeParse(body);
+  if (originRejection) {
+    return originRejection;
+  }
+
+  const bodyResult = await readJsonBody(request);
+
+  if (!bodyResult.ok) {
+    return bodyResult.response;
+  }
+
+  if (isHoneypotFilled(bodyResult.value.website)) {
+    return NextResponse.json({ success: true });
+  }
+
+  try {
+    const result = performanceRequestApiSchema.safeParse(bodyResult.value);
 
     if (!result.success) {
       return NextResponse.json(
@@ -20,11 +38,17 @@ export async function POST(request: Request) {
       );
     }
 
+    const rateLimit = enforceRateLimit(request, "performance-request");
+
+    if (!rateLimit.ok) {
+      return rateLimit.response;
+    }
+
     const requestData = result.data;
 
     const email = PerformanceRequestEmail({ request: requestData });
 
-    const { data, error } = await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: "Euterpa <onboarding@resend.dev>",
       to: "anna_sytenko91@icloud.com",
       subject: `New performance request from ${requestData.name}`,
@@ -32,7 +56,7 @@ export async function POST(request: Request) {
     });
 
     if (error) {
-      console.error("Resend error:", error);
+      console.error("Performance email send failed");
 
       return NextResponse.json(
         {
@@ -43,13 +67,11 @@ export async function POST(request: Request) {
       );
     }
 
-    console.log("Resend data:", data);
-
     return NextResponse.json({
       success: true,
     });
-  } catch (error) {
-    console.error("Performance request error:", error);
+  } catch {
+    console.error("Performance email send failed unexpectedly");
 
     return NextResponse.json(
       {
