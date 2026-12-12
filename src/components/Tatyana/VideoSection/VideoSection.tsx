@@ -15,7 +15,7 @@ export default function VideoSection() {
         <div className={css.videoWrapper}>
           <iframe
             src="https://www.youtube.com/embed/Z-bnKFFji-U?si=YgLVMRj2kVsH8Bs-"
-            title="YouTube video player"
+            title={t("playerTitle")}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
           />

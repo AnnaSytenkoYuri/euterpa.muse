@@ -9,14 +9,16 @@ import LessonPricing from "@/components/LessonPricing/LessonPricing";
 export default function Home() {
   return (
     <>
-      <div className={css.heroWrapper}>
-        <Header />
-        <HeroSection />
-      </div>
-      <LessonPricing />
-      <LessonsSection />
-      <ProjectsSection />
-      <EventsSection />
+      <Header />
+      <main>
+        <div className={css.heroWrapper}>
+          <HeroSection />
+        </div>
+        <LessonPricing />
+        <LessonsSection />
+        <ProjectsSection />
+        <EventsSection />
+      </main>
     </>
   );
 }

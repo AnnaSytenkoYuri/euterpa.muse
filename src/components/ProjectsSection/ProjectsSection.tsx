@@ -17,9 +17,10 @@ export default function ProjectsSection() {
             <div className={css.projectCard}>
               <Image
                 src="/images/band-at-work1.png"
-                alt="Project"
-                width={260}
-                height={212}
+                alt={t("imageAltBand")}
+                width={712}
+                height={534}
+                sizes="(min-width: 1440px) 434px, (min-width: 768px) 347px, (min-width: 375px) 335px, calc(100vw - 40px)"
                 className={css.projectImage}
               />
               <div className={css.overlay}>
@@ -51,9 +52,10 @@ export default function ProjectsSection() {
             <div className={css.projectCard}>
               <Image
                 src="/images/TatYana1.png"
-                alt="Project"
-                width={260}
-                height={212}
+                alt={t("imageAltTatyana")}
+                width={726}
+                height={540}
+                sizes="(min-width: 1440px) 434px, (min-width: 768px) 347px, (min-width: 375px) 335px, calc(100vw - 40px)"
                 className={css.projectImage}
               />
               <div className={css.overlay}>
@@ -83,9 +85,10 @@ export default function ProjectsSection() {
             <div className={css.projectCard}>
               <Image
                 src="/images/hardy1.png"
-                alt="Project"
-                width={260}
-                height={212}
+                alt={t("imageAltHardy")}
+                width={723}
+                height={543}
+                sizes="(min-width: 1440px) 434px, (min-width: 768px) 347px, (min-width: 375px) 335px, calc(100vw - 40px)"
                 className={css.projectImage}
               />
               <div className={css.overlay}>

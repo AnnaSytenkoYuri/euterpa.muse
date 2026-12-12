@@ -135,7 +135,7 @@ export default function PerfectForSection() {
       </p>
    
       {isOpen && (
-        <Modal onClose={closeModal}>
+        <Modal onClose={closeModal} labelledBy="performance-modal-title">
           <ContactManagerForm onClose={closeModal} />
         </Modal>
       )}

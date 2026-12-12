@@ -14,10 +14,16 @@
     "about": "Über mich",
     "projects": "Projekte",
     "vocal": "Gesang",
-    "events": "Events",
+    "events": "Veranstaltungen",
     "contacts": "Kontakt",
     "bookLesson": "Unterricht buchen",
-    "menu": "Menü"
+    "menu": "Menü",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen"
+  },
+
+  "Modal": {
+    "close": "Schließen"
   },
 
   "Lessons": {
@@ -37,13 +43,17 @@
       "item1": "Professionelle Ausstattung",
       "item2": "Praxis und Bühnenerfahrung",
       "item3": "Vorbereitung auf Auftritte"
-    }
+    },
+    "imageAlt": "Eine Frau sitzt neben einem Klavier."
   },
   "Projects": {
     "upTitle": "Projekte",
     "title": "Meine Projekte",
     "category": "Authentische akustische Musik",
-    "learnMore": "Mehr"
+    "learnMore": "Mehr",
+    "imageAltBand": "Eine Frau vor einer Band auf der Bühne.",
+    "imageAltTatyana": "Eine Frau sitzt neben einem Mann mit einer Gitarre.",
+    "imageAltHardy": "Eine Frau singt in ein Mikrofon vor einer Gruppe von Sängerinnen und Sängern."
   },
   "Events": {
     "upTitle": "Konzerte",
@@ -51,7 +61,16 @@
     "checkAll": "Alle anzeigen",
     "months": "Sep",
     "startAt": "Beginn um",
-    "tickets": "Tickets"
+    "tickets": "Tickets",
+    "germany": "Deutschland"
+  },
+  "EventsPage": {
+    "title": "Veranstaltungen",
+    "comingSoon": "DEMNÄCHST"
+  },
+  "VocalPage": {
+    "title": "Gesangscoaching",
+    "comingSoon": "DEMNÄCHST"
   },
 
   "Footer": {
@@ -70,12 +89,18 @@
     "privacyPolicy": "Datenschutz",
     "rights": "© 2026 Euterpa.muse. Alle Rechte vorbehalten."
   },
+  "ScrollToTop": {
+    "label": "Nach oben scrollen"
+  },
+  "Social": {
+    "visit": "Unsere {name}-Seite besuchen"
+  },
   "TatyanaAbout": {
     "title": "Acoustic Sounds",
-    "paragraph1": "TetJANa Acoustic Sounds ist ein Akustik-Duo, das mit ausdrucksstarkem Gesang und meisterhaftem Gitarrenspiel intime musikalische Erlebnisse schafft.",
+    "paragraph1": "TatYANa Acoustic Sounds ist ein Akustik-Duo, das mit ausdrucksstarkem Gesang und meisterhaftem Gitarrenspiel intime musikalische Erlebnisse schafft.",
     "paragraph2": "Das Duo vereint <tetiana>Tetiana Makarova</tetiana> (Gesang & Percussion), ursprünglich aus der Ukraine, und <jan>Jan Gnyp</jan> (Gitarre) aus Oberschlesien, Deutschland.",
     "paragraph3": "Ihr Repertoire verbindet internationale Musik mit eigenen Kompositionen und bewegt sich mühelos zwischen Folk, Jazz, emotionalen Balladen und lebendigen akustischen Arrangements.",
-    "paragraph4": "Inspiriert vom Reichtum slawischer Musiktraditionen verbindet TetJANa Acoustic Sounds gefühlvolle Melancholie mit Wärme, Hoffnung und Lebensfreude.",
+    "paragraph4": "Inspiriert vom Reichtum slawischer Musiktraditionen verbindet TatYANa Acoustic Sounds gefühlvolle Melancholie mit Wärme, Hoffnung und Lebensfreude.",
     "paragraph5": "Ob auf der Konzertbühne oder bei besonderen Momenten im Leben – das Duo schafft eine warme und persönliche Atmosphäre, die dem Publikum noch lange nach dem letzten Ton in Erinnerung bleibt."
   },
   "TatyanaHero": {
@@ -102,14 +127,24 @@
     "upTitle": "Meine Geschichte",
     "title": "Mein Weg",
     "paragraph1": "Musik war für mich schon immer mehr als nur ein Beruf – sie ist eine Möglichkeit, Menschen zu verbinden, Emotionen auszudrücken und andere zu inspirieren. Als Gesangscoach und Performerin glaube ich, dass jede Stimme einzigartig ist und es verdient, selbstbewusst gehört zu werden. Mein Unterricht hilft meinen Schülerinnen und Schülern dabei, eine gesunde Gesangstechnik zu entwickeln, ihre Musikalität zu stärken und das Selbstvertrauen aufzubauen, um auf der Bühne aufzutreten oder einfach das Singen im Alltag zu genießen. Egal, ob du gerade erst anfängst oder bereits Erfahrung hast – ich schaffe eine unterstützende Atmosphäre, in der Lernen inspirierend ist und Freude macht.",
-    "paragraph2": "Im Laufe der Jahre habe ich mit Menschen unterschiedlichen Alters und verschiedener Erfahrungsstufen gearbeitet und ihnen geholfen, ihren eigenen authentischen Klang zu entdecken und persönliche Ziele zu erreichen. Mein Unterricht verbindet technisches Training, Kreativität und individuelle Betreuung, sodass sich jeder in seinem eigenen Tempo entwickeln kann. Für mich bedeutet Unterrichten nicht nur, gesangliche Fähigkeiten zu verbessern – es geht auch darum, Selbstausdruck zu fördern, Selbstvertrauen aufzubauen und die Freude an der Musik zu teilen. Ich freue mich darauf, dich auf deinem musikalischen Weg zu begleiten."
+    "paragraph2": "Im Laufe der Jahre habe ich mit Menschen unterschiedlichen Alters und verschiedener Erfahrungsstufen gearbeitet und ihnen geholfen, ihren eigenen authentischen Klang zu entdecken und persönliche Ziele zu erreichen. Mein Unterricht verbindet technisches Training, Kreativität und individuelle Betreuung, sodass sich jeder in seinem eigenen Tempo entwickeln kann. Für mich bedeutet Unterrichten nicht nur, gesangliche Fähigkeiten zu verbessern – es geht auch darum, Selbstausdruck zu fördern, Selbstvertrauen aufzubauen und die Freude an der Musik zu teilen. Ich freue mich darauf, dich auf deinem musikalischen Weg zu begleiten.",
+    "imageAlt": "Eine Frau singt in ein Studiomikrofon."
+  },
+  "Gallery": {
+    "title": "Galerie",
+    "subtitle": "Momente & Auftritte",
+    "previous": "Vorherige Bilder",
+    "next": "Nächste Bilder",
+    "goToImage": "Zu Bild {index}",
+    "imageAlt": "Eine Frau sitzt neben einem Klavier."
   },
   "Philosophy": {
     "upTitle": "Philosophie",
     "title": "Meine Philosophie",
     "paragraph1": "Ich glaube, dass jede Sängerin und jeder Sänger eine einzigartige Stimme und eine eigene Geschichte hat. Mein Ansatz im Vocal Coaching besteht darin, Menschen dabei zu unterstützen, ihre authentische Stimme zu entdecken und gleichzeitig die technischen Fähigkeiten zu entwickeln, die sie benötigen, um selbstbewusst und ausdrucksstark zu singen.",
     "paragraph2": "Durch individuelles Coaching helfe ich Sängerinnen und Sängern, ihren Stimmumfang zu entdecken, ihre Atemtechnik zu verbessern und ihren eigenen Stil sowie ihre persönliche Interpretation von Songs zu entwickeln. Dabei lege ich auch großen Wert auf Bühnenpräsenz und Performance-Techniken, damit sie eine echte Verbindung zum Publikum aufbauen und unvergessliche Auftritte gestalten können.",
-    "paragraph3": "Egal, ob du gerade erst mit dem Singen beginnst oder bereits Bühnenerfahrung hast – mein Ziel ist es, dir dabei zu helfen, dein volles Potenzial als Sängerin oder Sänger zu entfalten und dich durch Musik auszudrücken."
+    "paragraph3": "Egal, ob du gerade erst mit dem Singen beginnst oder bereits Bühnenerfahrung hast – mein Ziel ist es, dir dabei zu helfen, dein volles Potenzial als Sängerin oder Sänger zu entfalten und dich durch Musik auszudrücken.",
+    "imageAlt": "Eine Frau singt in ein Studiomikrofon."
   },
   "AboutCTA": {
     "title": "Bereit, deine Stimme zu entdecken?",
@@ -120,7 +155,8 @@
     "upTitle": "LIVE-AUFTRITT",
     "titleLine1": "Erlebe die Atmosphäre",
     "titleLine2": "unserer akustischen Live-Konzerte.",
-    "watchMore": "Mehr ansehen"
+    "watchMore": "Mehr ansehen",
+    "playerTitle": "YouTube-Videoplayer"
   },
   "BookingForm": {
     "title": "Unterricht buchen",
@@ -239,7 +275,8 @@
 
     "contact": {
       "title": "9. Kontakt",
-      "text": "Wenn du Fragen zu dieser Datenschutzerklärung oder zur Verarbeitung deiner personenbezogenen Daten hast, kontaktiere:"
+      "text": "Wenn du Fragen zu dieser Datenschutzerklärung oder zur Verarbeitung deiner personenbezogenen Daten hast, kontaktiere:",
+      "emailLabel": "E-Mail"
     },
 
     "updated": "Zuletzt aktualisiert: August 2026",
@@ -250,11 +287,12 @@
     "backHome": "Zurück zur Startseite"
   },
   "PerformanceRequestForm": {
-    "title": "Kontaktieren Sie uns",
+    "title": "Kontaktiere uns",
     "description": "Hinterlasse deine Kontaktdaten und unser Management wird sich mit dir in Verbindung setzen, um die Details deiner Veranstaltung zu besprechen.",
     "name": "Dein Name",
     "email": "E-Mail",
     "phone": "Telefon",
+    "messageLabel": "Nachricht",
     "message": "Erzähle uns kurz etwas über deine Veranstaltung",
     "submit": "Anfrage senden",
     "sending": "Wird gesendet...",
@@ -275,17 +313,20 @@
   "plans": {
     "single": {
       "title": "Einzelstunde",
-      "subtitle": "45 Min."
+      "subtitle": "45 Min.",
+      "price": "30 €"
     },
     "four": {
       "title": "4 Stunden / Monat",
       "subtitle": "je 45 Min.",
-      "details": "25 € / Stunde · ca. 17 % sparen"
+      "details": "25 € / Stunde · ca. 17 % sparen",
+      "price": "100 €"
     },
     "eight": {
       "title": "8 Stunden / Monat",
       "subtitle": "je 45 Min.",
-      "details": "20 € / Stunde · ca. 33 % sparen"
+      "details": "20 € / Stunde · ca. 33 % sparen",
+      "price": "160 €"
     },
     "first": {
       "title": "Erste Stunde",
@@ -294,5 +335,12 @@
       "details": "Lerne das Unterrichtsformat kennen"
     }
   }
-}
+},
+  "DatePicker": {
+    "previousMonth": "Vorheriger Monat",
+    "nextMonth": "Nächster Monat",
+    "chooseDay": "Auswählen",
+    "unavailableDay": "Nicht verfügbar",
+    "chooseDate": "Datum auswählen"
+  }
 }

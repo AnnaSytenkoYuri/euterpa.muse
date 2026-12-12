@@ -47,10 +47,24 @@
 
 .policyText {
   font-weight: 400;
-  font-size: 8px;
+  font-size: 11px;
   color: rgba(255, 255, 255, 0.6);
   text-align: center;
   margin-bottom: 12px;
+}
+
+.policyText a {
+  position: relative;
+}
+
+.policyText a::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -12px;
+  width: max(100%, 44px);
+  height: 44px;
+  transform: translateX(-50%);
 }
 
 .policyText:hover {

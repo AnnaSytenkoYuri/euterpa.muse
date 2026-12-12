@@ -142,17 +142,25 @@ a.secondary {
 } */
 
 .heroWrapper{
-  background-image: url("/images/hero-mob-image 2.png");
+  margin-top: calc(-1 * var(--site-header-height));
+  padding-top: var(--site-header-height);
+  background-image: url("/images/hero-mob-image-2.webp");
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
 }
 
 @media (min-width: 768px) {
+  .heroWrapper {
+    background-image: url("/images/hero-image-1.webp");
+    /* The subject sits on the right. Center would crop them out while the hero is taller than the photo. */
+    background-position: right top;
+  }
 }
 
 @media (min-width: 1440px){
   .heroWrapper{
-    background-image: url("/images/hero-image 1.png");
+    background-image: url("/images/hero-image-1.webp");
+    background-position: center top;
   }
 }

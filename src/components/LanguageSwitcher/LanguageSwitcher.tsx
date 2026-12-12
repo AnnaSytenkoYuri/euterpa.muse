@@ -10,7 +10,13 @@ const languages = [
   { locale: "uk", label: "UA" },
 ] as const;
 
-export default function LanguageSwitcher() {
+type LanguageTone = "dark" | "light";
+
+type LanguageSwitcherProps = {
+  tone?: LanguageTone;
+};
+
+export default function LanguageSwitcher({ tone = "dark" }: LanguageSwitcherProps) {
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
@@ -20,7 +26,11 @@ export default function LanguageSwitcher() {
   };
 
   return (
-    <div className={css.languages}>
+    <div
+      className={
+        tone === "light" ? `${css.languages} ${css.onLight}` : css.languages
+      }
+    >
       {languages.map((language, index) => (
         <div key={language.locale} className={css.item}>
           <button

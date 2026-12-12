@@ -36,6 +36,7 @@
 }
 
 .link {
+    position: relative;
     max-width: 134px;
     max-height: 17px;
     display: flex;
@@ -58,6 +59,16 @@
 .link:hover,
 .link:focus {
   color: var(--text-primary);
+}
+
+.link::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 44px);
+  height: 44px;
+  transform: translate(-50%, -50%);
 }
 
 .link svg {

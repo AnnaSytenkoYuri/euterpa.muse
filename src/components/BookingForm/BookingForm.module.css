@@ -130,6 +130,14 @@
   border-color: var(--input-focus);
 }
 
+.input:focus-visible,
+.textarea:focus-visible,
+.select:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--focus-ring-contrast);
+}
+
 .bookBtn {
   display: flex;
   align-items: center;

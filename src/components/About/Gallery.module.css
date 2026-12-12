@@ -60,12 +60,13 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 7px;
+  gap: 18px;
 
   margin-top: 18px;
 }
 
 .dot {
+  position: relative;
   width: 6px;
   height: 6px;
 
@@ -85,6 +86,16 @@
     background-color 0.3s ease;
 }
 
+.dot::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 24px;
+  height: 44px;
+  transform: translate(-50%, calc(-50% + 2px));
+}
+
 .activeDot {
   width: 18px;
   border-radius: 10px;
@@ -92,6 +103,10 @@
   opacity: 1;
 
   background-color: var(--text-primary);
+}
+
+.activeDot::before {
+  width: 25px;
 }
 
 @media (min-width: 1440px) {

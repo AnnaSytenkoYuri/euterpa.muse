@@ -1,5 +1,7 @@
 .heroWrapper{
-    background-image: url("/images/TatYana1.png");
+    margin-top: calc(-1 * var(--site-header-height));
+    padding-top: var(--site-header-height);
+    background-image: url("/images/TatYana1.webp");
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;

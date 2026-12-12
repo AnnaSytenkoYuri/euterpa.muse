@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Instrument_Sans } from "next/font/google";
+import { Instrument_Sans, Manrope } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 
 import "../globals.css";
@@ -13,6 +13,16 @@ import { getTranslations } from "next-intl/server";
 const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
   variable: "--font-instrument-sans",
+  display: "swap",
+  // The automatic Arial metric fallback has no unicode-range, so it would
+  // claim Cyrillic before Manrope. Latin still uses Instrument Sans.
+  adjustFontFallback: false,
+});
+
+const manrope = Manrope({
+  subsets: ["cyrillic"],
+  weight: "variable",
+  variable: "--font-manrope",
   display: "swap",
 });
 
@@ -90,7 +100,7 @@ export default async function LocaleLayout({
   return (
     <html
     lang={locale}
-    className={instrumentSans.variable}
+    className={`${instrumentSans.variable} ${manrope.variable}`}
     >
       <body>
         <NextIntlClientProvider>

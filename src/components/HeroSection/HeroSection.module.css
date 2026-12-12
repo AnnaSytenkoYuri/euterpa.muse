@@ -198,7 +198,7 @@
   .heroTitle {
     font-size: clamp(56px, 4.5vw, 72px);
     text-align: left;
-    white-space: nowrap;
+    white-space: normal;
   }
 
   .titleSpan {

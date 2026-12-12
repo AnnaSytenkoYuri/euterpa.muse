@@ -11,14 +11,15 @@ export default function Biography() {
         <div className={css.contentContainer}>
           <Image
             src="/images/hero-mob-image2.png"
-            alt="Biography"
+            alt={t("imageAlt")}
             width={400}
             height={600}
+            sizes="(min-width: 1440px) 500px, (min-width: 768px) 700px, (min-width: 375px) 335px, calc(100vw - 40px)"
             className={css.image}
           />
           <div className={css.storyCard}>
-            <h3 className={css.upTitle}>{t("upTitle")}</h3>
-            <h1 className={css.title}>{t("title")}</h1>
+            <p className={css.upTitle}>{t("upTitle")}</p>
+            <h2 className={css.title}>{t("title")}</h2>
 
             <p className={css.text}>
             {t("paragraph1")}

@@ -1,24 +1,36 @@
+.socialLink {
+  position: relative;
+}
+
+.socialLink::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(100% + 16px);
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+
 .socialLinksList {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 17px;
+  margin: 0 0 45px 0;
+  padding: 0;
+  color: #fff;
+}
+
+@media (min-width: 1440px) {
+  .socialLinksList {
     display: flex;
-    justify-content: center;
+    justify-content: start;
     align-items: center;
     gap: 17px;
     margin: 0 0 45px 0;
     padding: 0;
     color: #fff;
+    width: fit-content;
   }
-
-
-  @media (min-width: 1440px){
-
-      .socialLinksList {
-        display: flex;
-        justify-content: start;
-        align-items: center;
-        gap: 17px;
-        margin: 0 0 45px 0;
-        padding: 0;
-        color: #fff;
-        width: fit-content;
-      }
-  }
+}

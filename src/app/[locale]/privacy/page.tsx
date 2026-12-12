@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import css from "./Privacy.module.css";
 import { Metadata } from "next";
 import { Link } from "../../../../i18n/navigation";
+import Header from "@/components/Header/Header";
 
 
 export async function generateMetadata({
@@ -30,6 +31,8 @@ export async function generateMetadata({
 export default async function PrivacyPage() {
   const t = await getTranslations("PrivacyPolicy");
   return (
+    <>
+    <Header variant="light" />
     <main className={css.main}>
       <section className={css.section}>
         <div className="container">
@@ -54,7 +57,7 @@ export default async function PrivacyPage() {
               <br />
               Germany
               <br />
-              Email: tetyana.mak@icloud.com
+              {t("contact.emailLabel")}: tetyana.mak@icloud.com
             </p>
 
             <h2 className={css.subTitle}>{t("data.title")}</h2>
@@ -102,7 +105,7 @@ export default async function PrivacyPage() {
             <p className={css.text}>
               Tetyana Makarova
               <br />
-              Email: tetyana.mak@icloud.com
+              {t("contact.emailLabel")}: tetyana.mak@icloud.com
             </p>
 
             <p className={css.text}>{t("updated")}</p>
@@ -110,5 +113,6 @@ export default async function PrivacyPage() {
         </div>
       </section>
     </main>
+    </>
   );
 }

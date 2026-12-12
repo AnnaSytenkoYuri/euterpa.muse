@@ -22,6 +22,12 @@ export default function ContactManagerForm({
   const [isSuccess, setIsSuccess] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const websiteId = useId();
+  const nameId = useId();
+  const nameErrorId = useId();
+  const emailId = useId();
+  const emailErrorId = useId();
+  const phoneId = useId();
+  const messageId = useId();
 
   const {
     register,
@@ -97,7 +103,7 @@ export default function ContactManagerForm({
 
   return (
     <div className={css.formWrapper}>
-      <h2 className={css.title}>{t("title")}</h2>
+      <h2 id="performance-modal-title" className={css.title}>{t("title")}</h2>
 
       <p className={css.description}>{t("description")}</p>
 
@@ -118,36 +124,65 @@ export default function ContactManagerForm({
           />
         </div>
         <div className={css.field}>
+          <label className={css.label} htmlFor={nameId}>
+            {t("name")}
+          </label>
           <input
             {...register("name")}
+            id={nameId}
+            type="text"
+            autoComplete="name"
+            aria-invalid={errors.name ? true : undefined}
+            aria-describedby={errors.name ? nameErrorId : undefined}
             className={`${css.input} ${errors.name ? css.inputError : ""}`}
-            placeholder={t("name")}
           />
 
-          {errors.name && <p className={css.error}>{t("errors.name")}</p>}
+          {errors.name && (
+            <p id={nameErrorId} className={css.error}>
+              {t("errors.name")}
+            </p>
+          )}
         </div>
         <div className={css.field}>
+          <label className={css.label} htmlFor={emailId}>
+            {t("email")}
+          </label>
           <input
             {...register("email")}
+            id={emailId}
             type="email"
+            autoComplete="email"
+            aria-invalid={errors.email ? true : undefined}
+            aria-describedby={errors.email ? emailErrorId : undefined}
             className={`${css.input} ${errors.email ? css.inputError : ""}`}
-            placeholder={t("email")}
           />
 
-          {errors.email && <p className={css.error}>{t("errors.email")}</p>}
+          {errors.email && (
+            <p id={emailErrorId} className={css.error}>
+              {t("errors.email")}
+            </p>
+          )}
         </div>
 
         <div className={css.field}>
+          <label className={css.label} htmlFor={phoneId}>
+            {t("phone")}
+          </label>
           <input
             {...register("phone")}
+            id={phoneId}
             type="tel"
+            autoComplete="tel"
             className={css.input}
-            placeholder={t("phone")}
           />
         </div>
         <div className={css.field}>
+          <label className={css.label} htmlFor={messageId}>
+            {t("messageLabel")}
+          </label>
           <textarea
             {...register("message")}
+            id={messageId}
             className={css.textarea}
             placeholder={t("message")}
           />

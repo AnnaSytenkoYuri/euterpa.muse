@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import css from "./ScrollToTop.module.css";
 
 export default function ScrollToTop() {
+  const t = useTranslations("ScrollToTop");
   const [isVisible, setIsVisible] = useState(false);
   // const [isNearFooter, setIsNearFooter] = useState(false);
 
@@ -43,7 +45,9 @@ export default function ScrollToTop() {
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
-      behavior: "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
     });
   };
 
@@ -55,7 +59,7 @@ export default function ScrollToTop() {
         isVisible ? css.visible : css.hidden
       }`}
       onClick={scrollToTop}
-      aria-label="Scroll to top"
+      aria-label={t("label")}
     >
       ↑ 
     </button>

@@ -2,41 +2,19 @@
 import Image from "next/image";
 import css from "./Gallery.module.css";
 import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 
 const galleryItems = [
-  {
-    id: 1,
-    imageUrl: "/images/lessons-image.png",
-    altText: "Gallery Image 1",
-  },
-  {
-    id: 2,
-    imageUrl: "/images/lessons-image.png",
-    altText: "Gallery Image 2",
-  },
-  {
-    id: 3,
-    imageUrl: "/images/lessons-image.png",
-    altText: "Gallery Image 3",
-  },
-  {
-    id: 4,
-    imageUrl: "/images/lessons-image.png",
-    altText: "Gallery Image 4",
-  },
-  {
-    id: 5,
-    imageUrl: "/images/lessons-image.png",
-    altText: "Gallery Image 3",
-  },
-  {
-    id: 6,
-    imageUrl: "/images/lessons-image.png",
-    altText: "Gallery Image 4",
-  },
+  { id: 1, imageUrl: "/images/lessons-image.png" },
+  { id: 2, imageUrl: "/images/lessons-image.png" },
+  { id: 3, imageUrl: "/images/lessons-image.png" },
+  { id: 4, imageUrl: "/images/lessons-image.png" },
+  { id: 5, imageUrl: "/images/lessons-image.png" },
+  { id: 6, imageUrl: "/images/lessons-image.png" },
 ];
 
 export default function Gallery() {
+  const t = useTranslations("Gallery");
   const galleryRef = useRef<HTMLUListElement>(null);
   const [activeSlide, setActiveSlide] = useState(0);
 
@@ -54,7 +32,9 @@ export default function Gallery() {
 
     gallery.scrollBy({
       left: direction === "left" ? -(itemWidth + gap) : itemWidth + gap,
-      behavior: "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
     });
   };
 
@@ -89,7 +69,9 @@ export default function Gallery() {
 
     gallery.scrollTo({
       left: index * (itemWidth + gap),
-      behavior: "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
     });
   };
 
@@ -97,14 +79,14 @@ export default function Gallery() {
     <section className={css.gallerySection}>
       <div className="container">
         <div className={css.header}>
-          <h1 className={css.title}>Gallery</h1>
-          <p className={css.text}>Moments & performances</p>
+          <h2 className={css.title}>{t("title")}</h2>
+          <p className={css.text}>{t("subtitle")}</p>
           <div className={css.controls}>
             <button
               type="button"
               className={css.arrowBtn}
               onClick={() => scrollGallery("left")}
-              aria-label="Previous images"
+              aria-label={t("previous")}
             >
               ‹
             </button>
@@ -112,7 +94,7 @@ export default function Gallery() {
               type="button"
               className={css.arrowBtn}
               onClick={() => scrollGallery("right")}
-              aria-label="Next images"
+              aria-label={t("next")}
             >
               ›
             </button>
@@ -123,13 +105,14 @@ export default function Gallery() {
           className={css.galleryList}
           onScroll={handleScroll}
         >
-          {galleryItems.map((item) => (
+          {galleryItems.map((item, index) => (
             <li key={item.id} className={css.galleryItem}>
               <Image
                 src={item.imageUrl}
-                alt={item.altText}
+                alt={index === 0 ? t("imageAlt", { index: index + 1 }) : ""}
                 width={350}
                 height={300}
+                sizes="(min-width: 1440px) 420px, (min-width: 768px) 584px, (min-width: 375px) 260px, calc(0.88 * (100vw - 80px))"
                 className={css.galleryImage}
               />
             </li>
@@ -141,7 +124,7 @@ export default function Gallery() {
             <button
               key={item.id}
               type="button"
-              aria-label={`Go to image ${index + 1}`}
+              aria-label={t("goToImage", { index: index + 1 })}
               onClick={() => scrollToSlide(index)}
               className={`${css.dot} ${
                 activeSlide === index ? css.activeDot : ""

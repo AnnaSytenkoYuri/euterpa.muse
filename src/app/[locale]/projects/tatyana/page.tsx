@@ -44,22 +44,24 @@ export async function generateMetadata({
 export default function TatYanaPage() {
   return (
     <>
-      <div className={css.heroWrapper}>
-        <Header />
-        <HeroTatyanaSection />
-      </div>
-      <AboutTatSection />
+      <Header />
+      <main>
+        <div className={css.heroWrapper}>
+          <HeroTatyanaSection />
+        </div>
+        <AboutTatSection />
         <div className="container">
-      <div className={css.contentContainer}>
-          <div className={css.videoColumn}>
-            <VideoSection />
-          </div>
+          <div className={css.contentContainer}>
+            <div className={css.videoColumn}>
+              <VideoSection />
+            </div>
 
-          <div className={css.cardColumn}>
-            <PerfectForSection />
+            <div className={css.cardColumn}>
+              <PerfectForSection />
+            </div>
           </div>
         </div>
-      </div>
+      </main>
     </>
   );
 }

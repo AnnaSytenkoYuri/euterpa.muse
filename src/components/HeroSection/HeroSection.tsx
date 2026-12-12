@@ -28,9 +28,9 @@ export default function HeroSection() {
                 {t("titleAccent")}
                 </span>
               </h1>
-              <h3 className={css.heroSubTitle}>
+              <p className={css.heroSubTitle}>
                 {t("subtitle")}
-              </h3>
+              </p>
               <p className={css.heroText}>
                 {t("description")} <br />{t("descriptionAccent")}
               </p>
