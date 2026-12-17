@@ -49,7 +49,6 @@
   }
 
   .onLight .language:hover,
-  .onLight .language:focus,
   .onLight .active {
     color: var(--text-primary);
   }

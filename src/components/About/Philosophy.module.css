@@ -27,6 +27,7 @@
   z-index: 1;
   margin-top: 0;
   object-fit: cover;
+  height: auto;
   border-radius: 15px;
   display: block;
   /* margin: 0 auto 30px; */
@@ -36,7 +37,7 @@
   position: relative;
   width: 100%;
   margin: auto 0;
-  margin-bottom: -200px;
+  margin-bottom: -12%;
   background: var(--card);
   /* border: 1px solid var(--border); */
   border-radius: 20px;
@@ -88,6 +89,7 @@
     height: 500px;
     flex-shrink: 0;
     object-fit: cover;
+    object-position: center 30%;
     margin: 0;
   }
   .text {

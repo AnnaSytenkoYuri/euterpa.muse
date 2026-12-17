@@ -1,22 +1,55 @@
 "use client";
 import Image from "next/image";
 import css from "./Gallery.module.css";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 
 const galleryItems = [
-  { id: 1, imageUrl: "/images/lessons-image.png" },
-  { id: 2, imageUrl: "/images/lessons-image.png" },
-  { id: 3, imageUrl: "/images/lessons-image.png" },
-  { id: 4, imageUrl: "/images/lessons-image.png" },
-  { id: 5, imageUrl: "/images/lessons-image.png" },
-  { id: 6, imageUrl: "/images/lessons-image.png" },
+  {
+    id: 1,
+    imageUrl: "/images/About_Gallery_1.webp",
+    width: 1400,
+    height: 933,
+    objectPosition: "center 40%",
+  },
+  {
+    id: 2,
+    imageUrl: "/images/About_Gallery_2.webp",
+    width: 1400,
+    height: 2101,
+    objectPosition: "center 35%",
+  },
+  {
+    id: 3,
+    imageUrl: "/images/About_Gallery_3.webp",
+    width: 966,
+    height: 1600,
+    objectPosition: "center 32%",
+  },
 ];
 
 export default function Gallery() {
   const t = useTranslations("Gallery");
   const galleryRef = useRef<HTMLUListElement>(null);
   const [activeSlide, setActiveSlide] = useState(0);
+  const [canScroll, setCanScroll] = useState(false);
+
+  useEffect(() => {
+    const gallery = galleryRef.current;
+
+    if (!gallery) return;
+
+    const update = () => {
+      setCanScroll(gallery.scrollWidth - gallery.clientWidth > 1);
+    };
+
+    update();
+
+    const observer = new ResizeObserver(update);
+    observer.observe(gallery);
+
+    return () => observer.disconnect();
+  }, []);
 
   const scrollGallery = (direction: "left" | "right") => {
     const gallery = galleryRef.current;
@@ -81,7 +114,10 @@ export default function Gallery() {
         <div className={css.header}>
           <h2 className={css.title}>{t("title")}</h2>
           <p className={css.text}>{t("subtitle")}</p>
-          <div className={css.controls}>
+          <div
+            className={`${css.controls} ${canScroll ? "" : css.controlsHidden}`}
+            aria-hidden={canScroll ? undefined : true}
+          >
             <button
               type="button"
               className={css.arrowBtn}
@@ -110,10 +146,11 @@ export default function Gallery() {
               <Image
                 src={item.imageUrl}
                 alt={index === 0 ? t("imageAlt", { index: index + 1 }) : ""}
-                width={350}
-                height={300}
+                width={item.width}
+                height={item.height}
                 sizes="(min-width: 1440px) 420px, (min-width: 768px) 584px, (min-width: 375px) 260px, calc(0.88 * (100vw - 80px))"
                 className={css.galleryImage}
+                style={{ objectPosition: item.objectPosition }}
               />
             </li>
           ))}

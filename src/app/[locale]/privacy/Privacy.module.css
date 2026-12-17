@@ -37,13 +37,11 @@
     transition: transform 0.3s ease;
   }
   
-  .backLink:hover,
-  .backLink:focus {
+  .backLink:hover {
     color: var(--text-primary);
   }
   
-  .backLink:hover span,
-  .backLink:focus span {
+  .backLink:hover span {
     transform: translateX(-4px);
   }
   

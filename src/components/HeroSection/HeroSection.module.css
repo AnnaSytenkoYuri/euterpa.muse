@@ -121,16 +121,14 @@
 }
 
 
-.heroBtnFrst:hover,
-.heroBtnFrst:focus{
+.heroBtnFrst:hover {
   color: var(--hero-button-hover-text);
   background-color: var(--hero-button-hover-bg);
   transition: 0.3s ease;
 }
 
 
-.heroBtnSec:hover,
-.heroBtnSec:focus{
+.heroBtnSec:hover {
   background-color: var(--hero-button-bg);
   color: var(--hero-button-text);
   transition: 0.3s ease;

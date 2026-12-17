@@ -161,24 +161,12 @@
     transform 0.3s ease;
 }
 
-.bookBtn:hover,
-.bookBtn:focus {
-  background: var(--button-hover-bg);
-  color: var(--button-hover-text);
-}
-
 .bookBtn:disabled {
   opacity: 1;
   cursor: not-allowed;
 
   background-color: var(--button-bg);
   color: var(--button-text);
-}
-
-.submitBtn:not(:disabled):hover,
-.submitBtn:not(:disabled):focus {
-  background-color: var(--button-hover-bg);
-  color: var(--button-hover-text);
 }
 
 .submitBtn:not(:disabled):active {

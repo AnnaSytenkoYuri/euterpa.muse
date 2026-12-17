@@ -26,10 +26,10 @@ export default function Philosophy() {
           </div>
 
           <Image
-            src="/images/hero-mob-image2.png"
+            src="/images/About_Gallery_2.webp"
             alt={t("imageAlt")}
-            width={400}
-            height={600}
+            width={1400}
+            height={2101}
             sizes="(min-width: 1440px) 500px, (min-width: 768px) 700px, (min-width: 375px) 335px, calc(100vw - 40px)"
             className={css.image}
           />

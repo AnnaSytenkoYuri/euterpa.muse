@@ -134,8 +134,7 @@
   margin-bottom: 57px;
 }
 
-.bookBtn:hover,
-.bookBtn:focus {
+.bookBtn:hover {
   color: var(--hero-button-hover-text);
   background-color: var(--hero-button-hover-bg);
   transition: 0.3s ease;
@@ -165,8 +164,7 @@
   height: 44px;
   transform: translate(-50%, -50%);
 }
-.navLink:hover,
-.navLink:focus {
+.navLink:hover {
   color: #fff;
 }
 
@@ -205,7 +203,6 @@
   color: var(--text-secondary);
 }
 
-.onLight .rightSide .navLink:hover,
-.onLight .rightSide .navLink:focus {
+.onLight .rightSide .navLink:hover {
   color: var(--text-primary);
 }

@@ -1,54 +1,77 @@
-.heroWrapper{
-    margin-top: calc(-1 * var(--site-header-height));
-    padding-top: var(--site-header-height);
-    background-image: url("/images/TatYana1.webp");
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
+.heroWrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: clamp(480px, 70vh, 540px);
+  margin-top: calc(-1 * var(--site-header-height));
+  margin-bottom: 48px;
+  padding-top: var(--site-header-height);
+  background-image: url("/images/Tanyana_Hero.webp");
+  background-size: cover;
+  background-position: 42% 28%;
+  background-repeat: no-repeat;
+}
+
+.heroWrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0) 22%),
+    linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.62) 0%,
+      rgba(0, 0, 0, 0.22) 26%,
+      rgba(0, 0, 0, 0) 52%
+    );
+}
+
+@media (min-width: 768px) {
+  .heroWrapper {
+    height: clamp(560px, 74vh, 680px);
+    margin-bottom: 56px;
+    background-position: center 30%;
   }
+}
+
+@media (min-width: 1024px) {
+  .heroWrapper {
+    height: clamp(600px, 78vh, 760px);
+    background-position: center 32%;
+  }
+}
+
+@media (min-width: 1440px) {
+  .heroWrapper {
+    height: clamp(640px, 80vh, 860px);
+    margin-bottom: 64px;
+    background-position: center 36%;
+  }
+}
   
+.contentContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
   .contentContainer {
-    display: flex;
-    flex-direction: column;
+    gap: 80px;
   }
+}
 
-
-  @media(min-width: 768px){
-    .contentContainer {
-      gap: 56px;
-      max-width: 700px;
-      margin: 0 auto;
-      /* padding: 60px 24px; */
-    }
-  
-    .cardColumn {
-      display: flex;
-      justify-content: center;
-    }
+@media (min-width: 1440px) {
+  .contentContainer {
+    gap: 112px;
+    width: 1216px;
+    max-width: calc(100% - 48px);
+    margin-left: 48px;
   }
-  
-  @media (min-width: 1440px) {
-    .contentContainer {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 48px;
-  
-      align-items: start;
-  
-      max-width: 1200px;
-      margin: 0 auto;
-  
-      /* padding: 80px 32px; */
-    }
-  
-    .videoColumn {
-      width: 100%;
-    }
-  
-    .cardColumn {
-      display: block;
-    }
-  }
+}
 
 
   

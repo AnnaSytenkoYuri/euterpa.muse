@@ -1,47 +1,78 @@
 .heroTatSection {
-    position: relative;
-    height: 370px;
-    overflow: hidden;
-    margin-bottom: 41px;
-  }
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  min-height: 0;
+  overflow: hidden;
+}
 
-  .heroTatSection::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      to top,
-      rgba(0, 0, 0, 0.45),
-      rgba(0, 0, 0, 0.08) 60%,
-      transparent
-    );
-    z-index: 1;
-  }
-
-  .content {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 36px;
-  
-    z-index: 2;
-  
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
+.content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding-bottom: 32px;
+}
 
 .title {
   font-weight: 400;
-  font-size: 35px;
-  text-align: center;
+  font-size: clamp(44px, 13vw, 56px);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  text-align: left;
   color: #fff;
-  margin-bottom: 10px;
+  margin-bottom: 14px;
 }
+
 .text {
+  max-width: 22em;
   font-weight: 500;
-  font-size: 14px;
+  font-size: 11px;
+  line-height: 1.55;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  text-align: center;
-  color: rgba(255, 255, 255, 0.7);
+  text-align: left;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+@media (min-width: 768px) {
+  .content {
+    padding-bottom: 40px;
+  }
+
+  .title {
+    font-size: 72px;
+    margin-bottom: 16px;
+  }
+
+  .text {
+    max-width: 28em;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+  }
+}
+
+@media (min-width: 1024px) {
+  .title {
+    font-size: 84px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .content {
+    padding-bottom: 56px;
+  }
+
+  .title {
+    font-size: clamp(88px, 6vw, 104px);
+  }
+
+  .text {
+    font-size: 13px;
+    letter-spacing: 0.16em;
+  }
 }

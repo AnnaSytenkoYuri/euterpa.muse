@@ -170,3 +170,8 @@
     display: none;
   }
 }
+
+.controlsHidden {
+  visibility: hidden;
+  pointer-events: none;
+}

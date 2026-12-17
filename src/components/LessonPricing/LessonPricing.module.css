@@ -127,10 +127,8 @@
     color 0.3s ease;
 }
 
-.bookBtn:hover,
-.bookBtn:focus {
+.bookBtn:hover {
   background-color: var(--button-hover);
-  color: var(--button-hover-text);
 }
 
 @media (min-width: 768px) {

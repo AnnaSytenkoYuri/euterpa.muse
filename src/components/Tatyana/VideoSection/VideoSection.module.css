@@ -3,30 +3,40 @@
 }
 
 .upTitle {
+  margin: 0 0 28px;
   font-weight: 500;
-  font-size: 14px;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
+  text-align: left;
   color: var(--text-secondary);
-  text-align: center;
-  margin-bottom: 17px;
+}
+
+.upTitle::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 1px;
+  margin-top: 18px;
+  background: var(--text-primary);
+  opacity: 0.28;
 }
 
 .title {
-  font-weight: 600;
-  font-size: 18px;
+  margin: 0 0 24px;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.35;
+  text-align: left;
   color: var(--text-primary);
-  text-align: center;
-  margin-bottom: 17px;
 }
 
 .videoWrapper {
   overflow: hidden;
-
   border-radius: 12px;
-
   aspect-ratio: 16 / 9;
-
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .videoWrapper iframe {
@@ -36,28 +46,24 @@
 }
 
 .link {
-    position: relative;
-    max-width: 134px;
-    max-height: 17px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-  
-    background: transparent;
-    border: none;
-  
-    color: var(--text-secondary);
-    cursor: pointer;
-  
-    font-weight: 600;
-    font-size: 14px;
-    text-transform: uppercase;
-    margin: 0 auto 32px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  min-height: 44px;
+  margin: 0;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
-.link:hover,
-.link:focus {
+.link:hover {
   color: var(--text-primary);
 }
 
@@ -75,22 +81,31 @@
   transition: transform 0.35s ease;
 }
 
-@media(min-width: 768px){
-  .video {
-    padding: 0;
+@media (min-width: 768px) {
+  .title {
+    font-size: 26px;
+    margin-bottom: 28px;
   }
 }
 
-
 @media (min-width: 1440px) {
-  .video {
-    padding: 0;
+  .upTitle {
+    margin-bottom: 32px;
+    font-size: 13px;
+    letter-spacing: 0.18em;
   }
-  .videoWrapper {
-    margin-bottom: 20px;
+
+  .upTitle::after {
+    width: 48px;
+  }
+
+  .title {
+    font-size: 30px;
+    margin-bottom: 32px;
   }
 
   .link {
-    margin: 0;
+    font-size: 14px;
+    letter-spacing: 0.14em;
   }
 }
