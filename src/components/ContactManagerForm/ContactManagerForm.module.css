@@ -86,6 +86,12 @@
   opacity: 0.6;
 }
 
+@media (prefers-color-scheme: dark) {
+  .textarea::placeholder {
+    opacity: 1;
+  }
+}
+
 .input:focus,
 .textarea:focus {
   outline: none;

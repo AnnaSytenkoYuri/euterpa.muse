@@ -206,3 +206,10 @@
 .onLight .rightSide .navLink:hover {
   color: var(--text-primary);
 }
+
+@media (prefers-color-scheme: dark) {
+  .onLight .bookBtn:hover {
+    background-color: #6f6f6f;
+    color: #fff;
+  }
+}

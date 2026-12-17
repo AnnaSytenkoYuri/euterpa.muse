@@ -58,7 +58,7 @@
     --text-primary: #fdfdfd;
     --text-secondary: #b5b5b5;
 
-    --border: #3a3a3a;
+    --border: #6f6f6f;
     --button-bg: #fdfdfd;
     --button-text: #18191b;
     --button-hover: #bebebe;
@@ -70,7 +70,7 @@
 
 
     --input-bg: #1b1d20;
-    --input-placeholder: rgba(255, 255, 255, 0.35);
+    --input-placeholder: #a0a0a0;
     --input-focus: #fdfdfd;
 
     --option-hover: #2a2c30;
@@ -88,6 +88,9 @@
     --scroll-btn-text: #ffffff;
     --scroll-btn-hover-bg: #bebebe;
     --scroll-btn-hover-text: #1b1d20;
+
+    --focus-ring: #fdfdfd;
+    --focus-ring-contrast: #1b1d20;
   }
 }
 
