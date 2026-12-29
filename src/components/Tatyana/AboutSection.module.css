@@ -1,31 +1,104 @@
+.about {
+  padding-top: 24px;
+  padding-bottom: 72px;
+}
+
+.column {
+  max-width: 40em;
+  font-size: 16px;
+}
 
 .title {
-  font-weight: 400;
-  font-size: 32px;
-  text-align: center;
-  color: var(--text-primary);
-  margin-bottom: 16px;
-}
-.text {
+  margin: 0 0 18px;
   font-weight: 500;
   font-size: 12px;
-  text-align: center;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: left;
   color: var(--text-secondary);
-  max-width: 620px;
-  margin: 0 auto 19px;
-  line-height: 1.8;
 }
 
-.divider {
+.rule {
+  width: 40px;
   height: 1px;
-  margin: 0 auto 24px;
-  background: var(--border);
+  margin: 0 0 28px;
+  background: var(--text-primary);
+  opacity: 0.28;
+}
+
+.lead {
+  margin: 0 0 28px;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.45;
+  text-align: left;
+  color: var(--text-primary);
+}
+
+.text {
+  margin: 0 0 18px;
+  font-weight: 400;
+  font-size: 1em;
+  line-height: 1.7;
+  text-align: left;
+  color: var(--text-primary);
+}
+
+.text:last-child {
+  margin-bottom: 0;
+}
+
+.lead strong,
+.text strong {
+  font-weight: 600;
+  color: inherit;
+}
+
+@media (min-width: 768px) {
+  .about {
+    padding-top: 24px;
+    padding-bottom: 80px;
+  }
+
+  .column {
+    font-size: 17px;
+  }
+
+  .lead {
+    font-size: 26px;
+    margin-bottom: 32px;
+  }
+
+  .text {
+    margin-bottom: 20px;
+  }
 }
 
 @media (min-width: 1440px) {
-  .text {
-    max-width: 760px;
+  .about {
+    padding-top: 48px;
+    padding-bottom: 112px;
+  }
+
+  .column {
+    margin-left: 48px;
     font-size: 18px;
-    line-height: 1.8;
+  }
+
+  .title {
+    font-size: 13px;
+    letter-spacing: 0.18em;
+  }
+
+  .rule {
+    width: 48px;
+    margin-bottom: 32px;
+  }
+
+  .lead {
+    font-size: 30px;
+    line-height: 1.4;
+    margin-bottom: 36px;
   }
 }

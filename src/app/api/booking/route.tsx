@@ -1,11 +1,30 @@
 import { NextResponse } from "next/server";
 import { bookingApiSchema } from "@/validation/bookingApiSchema";
 import { resend } from "@/lib/resend";
+import { readJsonBody } from "@/lib/readJsonBody";
+import { enforceRateLimit } from "@/lib/rateLimit";
+import { isHoneypotFilled } from "@/lib/honeypot";
+import { rejectUnallowedOrigin } from "@/lib/allowedOrigin";
 import { BookingEmail } from "@/emails/BookingEmail";
 
 export async function POST(request: Request) {
-  const body = await request.json();
-  const result = bookingApiSchema.safeParse(body);
+  const originRejection = rejectUnallowedOrigin(request);
+
+  if (originRejection) {
+    return originRejection;
+  }
+
+  const bodyResult = await readJsonBody(request);
+
+  if (!bodyResult.ok) {
+    return bodyResult.response;
+  }
+
+  if (isHoneypotFilled(bodyResult.value.website)) {
+    return NextResponse.json({ success: true });
+  }
+
+  const result = bookingApiSchema.safeParse(bodyResult.value);
 
   if (!result.success) {
     return NextResponse.json(
@@ -17,21 +36,25 @@ export async function POST(request: Request) {
     );
   }
 
+  const rateLimit = enforceRateLimit(request, "booking");
+
+  if (!rateLimit.ok) {
+    return rateLimit.response;
+  }
+
   const booking = result.data;
   const email = <BookingEmail booking={booking} />;
 
   try {
-    const { data, error } = await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: "Euterpa <onboarding@resend.dev>",
       to: "anna_sytenko91@icloud.com",
       subject: `🎤 New booking from ${booking.name}`,
       react: email,
     });
-    console.log("Resend data:", data);
-    console.log("Resend error:", error);
 
     if (error) {
-      console.error(error);
+      console.error("Booking email send failed");
 
       return NextResponse.json(
         {
@@ -44,8 +67,8 @@ export async function POST(request: Request) {
       );
     }
     return NextResponse.json({ success: true });
-  } catch (error) {
-    console.error(error);
+  } catch {
+    console.error("Booking email send failed unexpectedly");
 
     return NextResponse.json(
       {

@@ -21,9 +21,10 @@ export default function LessonsSection() {
               <h2 className={css.lesTitle}>{t("title")}</h2>
               <Image
                 src="/images/lessons-image.png"
-                alt="Lessons"
+                alt={t("imageAlt")}
                 width={359}
                 height={189}
+                sizes="(min-width: 1440px) 434px, (min-width: 768px) 700px, (min-width: 375px) 335px, calc(100vw - 40px)"
                 className={css.lessonsImage}
               ></Image>
             </div>

@@ -1,7 +1,6 @@
 import {
     FaInstagram,
     FaFacebook,
-    FaSpotify,
     FaYoutube
   } from "react-icons/fa";
   
@@ -15,11 +14,6 @@ export const socialLinks = [
       name: "Facebook",
       href: "https://www.facebook.com/share/1DZcMBnuzo/?mibextid=wwXIfr",
       icon: FaFacebook,
-    },
-    {
-      name: "Spotify",
-      href: "https://open.spotify.com/your_page",
-      icon: FaSpotify,
     },
     {
       name: "YouTube",

@@ -26,6 +26,17 @@
   border-color: var(--input-focus);
 }
 
+.control:has(:focus-visible) {
+  outline: 2px solid var(--focus-ring) !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--focus-ring-contrast);
+}
+
+.control :global(input:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
 .valueContainer {
   padding: 0;
 }

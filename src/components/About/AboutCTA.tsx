@@ -14,7 +14,7 @@ export default function AboutCTA() {
     <>
       <section className={css.section}>
         <div className="container">
-          <h1 className={css.title}>{t("title")}</h1>
+          <h2 className={css.title}>{t("title")}</h2>
           <p className={css.text}>{t("text")}</p>
           <button onClick={() => setIsOpen(true)} className={css.bookBtn}>{t("bookLesson")}</button>
         </div>

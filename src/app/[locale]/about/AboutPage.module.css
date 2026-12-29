@@ -1,5 +1,5 @@
 .heroWrapper{
-    background-image: url("/images/about_me_mob.png");
+    background-image: url("/images/about_me_mob.webp");
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
@@ -10,7 +10,7 @@
   
   @media (min-width: 1440px){
     .heroWrapper{
-      background-image: url("/images/about_me.png");
+      background-image: url("/images/about_me.webp");
     }
   }
   

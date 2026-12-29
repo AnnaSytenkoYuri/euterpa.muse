@@ -18,22 +18,15 @@ export default function Footer() {
               </Link>
               <p className={css.footerText}>{t("tagline")}</p>
 
-              <h3 className={css.mobContsctsTitle}>{t("contacts")}</h3>
+              <p className={css.mobContsctsTitle}>{t("contacts")}</p>
               <ul className={css.mobContactsList}>
                 <li className={css.contactsItem}>
-                  <a href="mailto:email@email.com">email@email.com</a>
-                </li>
-                <li className={css.contactsItem}>
-                  <a href="tel:+49 65756344328">+49 65756344328</a>
-                </li>
-                <li className={css.contactsItem}>
-                  <a
-                    href="https://maps.google.com/..."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Ebern, Strasse 52
+                  <a href="mailto:tetyana.mak@icloud.com">
+                    tetyana.mak@icloud.com
                   </a>
+                </li>
+                <li className={css.contactsItem}>
+                  <a href="tel:+4915115500721">+49 15115500721</a>
                 </li>
               </ul>
               <SocialLinks />
@@ -60,7 +53,7 @@ export default function Footer() {
 
                 <div className={css.contentDeskWraper}>
                   <div>
-                    <h3 className={css.deskContsctsTitle}> {t("menu")}</h3>
+                    <p className={css.deskContsctsTitle}> {t("menu")}</p>
                     <ul className={css.menuList}>
                       <li className={css.listItem}>
                         <Link href="/about" prefetch={false}>
@@ -80,7 +73,7 @@ export default function Footer() {
                   </div>
 
                   <div>
-                    <h3 className={css.deskContsctsTitle}>{t("services")}</h3>
+                    <p className={css.deskContsctsTitle}>{t("services")}</p>
                     <ul className={css.menuList}>
                       <li className={css.listItem}>
                         <Link href="/#vocal">{t("onlineLessons")}</Link>
@@ -100,22 +93,15 @@ export default function Footer() {
                   </div>
 
                   <div>
-                    <h3 className={css.deskContsctsTitle}>{t("contacts")}</h3>
+                    <p className={css.deskContsctsTitle}>{t("contacts")}</p>
                     <ul className={css.menuList}>
                       <li className={css.contactsItem}>
-                        <a href="mailto:email@email.com">tetyana.mak@icloud.com</a>
-                      </li>
-                      <li className={css.contactsItem}>
-                        <a href="tel:+49 65756344328">+49 15115500721</a>
-                      </li>
-                      <li className={css.contactsItem}>
-                        <a
-                          href="https://maps.google.com/..."
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          Deutschland, Bamberg 135
+                        <a href="mailto:tetyana.mak@icloud.com">
+                          tetyana.mak@icloud.com
                         </a>
+                      </li>
+                      <li className={css.contactsItem}>
+                        <a href="tel:+4915115500721">+49 15115500721</a>
                       </li>
                     </ul>
                   </div>

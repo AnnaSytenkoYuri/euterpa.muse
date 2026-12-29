@@ -14,7 +14,8 @@ const events = [
     id: 2,
     date: "2026-11-23",
     title: "TatYANa",
-    address: "Bamberg, Germany",
+    address: "Bamberg",
+    country: "germany" as const,
     time: "20:00",
     ticketUrl: "https://www.kontramarka.de",
   },
@@ -35,7 +36,6 @@ export default function EventsSection() {
           <button className={css.checkBtn}>{t("checkAll")}</button>
         </div>
         <ul className={css.eventsList}>
-          <ul className={css.eventsList}>
             {events.map((event) => {
               const date = new Date(`${event.date}T00:00:00`);
 
@@ -57,7 +57,11 @@ export default function EventsSection() {
                   <div className={css.eventInfo}>
                     <h3 className={css.cardTitle}>{event.title}</h3>
 
-                    <p className={css.cardText}>{event.address}</p>
+                    <p className={css.cardText}>
+                      {"country" in event
+                        ? `${event.address}, ${t("germany")}`
+                        : event.address}
+                    </p>
 
                     <span className={css.cardDetails}>{t("startAt")} - {event.time}</span>
                   </div>
@@ -73,7 +77,6 @@ export default function EventsSection() {
                 </li>
               );
             })}
-          </ul>
         </ul>
         <button className={css.checkBtnMobile}>{t("checkAll")}</button>
       </div>

@@ -93,10 +93,8 @@
   
 }
 
-.lesBtn:hover,
-.lesBtn:focus {
+.lesBtn:hover {
   background-color: var(--button-hover);
-  color: var(--button-hover-text);
   transition: 0.3s ease;
 }
 

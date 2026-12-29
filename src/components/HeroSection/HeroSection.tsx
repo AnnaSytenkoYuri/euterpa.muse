@@ -4,7 +4,7 @@ import { useState } from "react";
 import css from "./HeroSection.module.css";
 import Modal from "../Modal/Modal";
 import BookingForm from "../BookingForm/BookingForm";
-import Link from "next/link";
+import { Link } from "../../../i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 
 export default function HeroSection() {
@@ -28,9 +28,9 @@ export default function HeroSection() {
                 {t("titleAccent")}
                 </span>
               </h1>
-              <h3 className={css.heroSubTitle}>
+              <p className={css.heroSubTitle}>
                 {t("subtitle")}
-              </h3>
+              </p>
               <p className={css.heroText}>
                 {t("description")} <br />{t("descriptionAccent")}
               </p>

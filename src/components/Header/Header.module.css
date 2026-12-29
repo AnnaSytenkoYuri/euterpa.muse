@@ -28,6 +28,7 @@
 }
 
 .burgerBtn {
+  position: relative;
   background: transparent;
   border: none;
   color: white;
@@ -35,11 +36,27 @@
   cursor: pointer;
 }
 
+.burgerBtn::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+
 .mobileMenu {
   position: fixed;
   inset: 0;
   width: 100%;
-  min-height: 100svh;
+  min-height: 0;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-top: 72px;
+  scroll-padding-bottom: 24px;
 
   background: linear-gradient(
     180deg,
@@ -50,19 +67,31 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+  justify-content: safe center;
   align-items: center;
 
   z-index: 999;
 }
 
 .closeBtn {
-  position: absolute;
+  position: fixed;
   top: 24px;
   right: 24px;
+  z-index: 1;
   background: transparent;
   border: none;
   color: white;
   font-size: 28px;
+}
+
+.closeBtn::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
 }
 
 
@@ -105,8 +134,7 @@
   margin-bottom: 57px;
 }
 
-.bookBtn:hover,
-.bookBtn:focus {
+.bookBtn:hover {
   color: var(--hero-button-hover-text);
   background-color: var(--hero-button-hover-bg);
   transition: 0.3s ease;
@@ -122,17 +150,24 @@
   text-decoration: none;
   transition: 0.3s ease;
 }
-.navLink:hover,
-.navLink:focus {
+
+.mobileMenu .navLink {
+  position: relative;
+}
+
+.mobileMenu .navLink::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 44px);
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+.navLink:hover {
   color: #fff;
 }
 
-
-@media (min-width: 768px) {
-  .mobileNavList {
-    gap: 56px;
-  }
-}
 
 @media (min-width: 1440px) {
   .rightSide {
@@ -155,5 +190,26 @@
 
   .bookBtn {
     margin-bottom: 0px;
+  }
+}
+
+.onLight .logoText,
+.onLight .burgerBtn {
+  color: var(--text-primary);
+}
+
+.onLight .rightSide .navList,
+.onLight .rightSide .navItem {
+  color: var(--text-secondary);
+}
+
+.onLight .rightSide .navLink:hover {
+  color: var(--text-primary);
+}
+
+@media (prefers-color-scheme: dark) {
+  .onLight .bookBtn:hover {
+    background-color: #6f6f6f;
+    color: #fff;
   }
 }

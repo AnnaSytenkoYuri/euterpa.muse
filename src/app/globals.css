@@ -40,6 +40,11 @@
   --scroll-btn-text: #ffffff;
   --scroll-btn-hover-bg: #1b1d20;
   --scroll-btn-hover-text: #ffffff;
+
+  --focus-ring: #1b1d20;
+  --focus-ring-contrast: #fdfdfd;
+
+  --site-header-height: 81px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -53,7 +58,7 @@
     --text-primary: #fdfdfd;
     --text-secondary: #b5b5b5;
 
-    --border: #3a3a3a;
+    --border: #6f6f6f;
     --button-bg: #fdfdfd;
     --button-text: #18191b;
     --button-hover: #bebebe;
@@ -65,7 +70,7 @@
 
 
     --input-bg: #1b1d20;
-    --input-placeholder: rgba(255, 255, 255, 0.35);
+    --input-placeholder: #a0a0a0;
     --input-focus: #fdfdfd;
 
     --option-hover: #2a2c30;
@@ -83,6 +88,15 @@
     --scroll-btn-text: #ffffff;
     --scroll-btn-hover-bg: #bebebe;
     --scroll-btn-hover-text: #1b1d20;
+
+    --focus-ring: #fdfdfd;
+    --focus-ring-contrast: #1b1d20;
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --site-header-height: 93px;
   }
 }
 
@@ -108,7 +122,7 @@ body {
   min-height: 100vh;
   color: var(--foreground);
   background: var(--background);
-  font-family: var(--font-instrument-sans), sans-serif;
+  font-family: var(--font-instrument-sans), var(--font-manrope), sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -131,6 +145,12 @@ li {
 button {
   border: none;
   cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--focus-ring-contrast);
 }
 
 h1,
@@ -164,5 +184,20 @@ h6 {
   .container {
     max-width: 1440px;
     padding: 0 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

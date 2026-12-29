@@ -10,8 +10,8 @@ export default function Philosophy() {
       <div className="container">
         <div className={css.contentContainer}>
           <div className={css.phylosophyCard}>
-            <h3 className={css.upTitle}>{t("upTitle")}</h3>
-            <h1 className={css.title}>{t("title")}</h1>
+            <p className={css.upTitle}>{t("upTitle")}</p>
+            <h2 className={css.title}>{t("title")}</h2>
             <p className={css.text}>
             {t("paragraph1")}
             </p>
@@ -26,10 +26,11 @@ export default function Philosophy() {
           </div>
 
           <Image
-            src="/images/hero-mob-image2.png"
-            alt="Biography"
-            width={400}
-            height={600}
+            src="/images/About_Gallery_2.webp"
+            alt={t("imageAlt")}
+            width={1400}
+            height={2101}
+            sizes="(min-width: 1440px) 500px, (min-width: 768px) 700px, (min-width: 375px) 335px, calc(100vw - 40px)"
             className={css.image}
           />
         </div>

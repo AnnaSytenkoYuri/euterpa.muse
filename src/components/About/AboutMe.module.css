@@ -61,8 +61,7 @@
   margin: 0 auto;
 }
 
-.bookBtn:hover,
-.bookBtn:focus {
+.bookBtn:hover {
   background-color: var(--hero-button-hover-bg);
   color: var(--hero-button-hover-text);
   transition: 0.3s ease;

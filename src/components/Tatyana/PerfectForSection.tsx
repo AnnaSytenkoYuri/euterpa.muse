@@ -13,11 +13,9 @@ export default function PerfectForSection() {
 
   const t = useTranslations("TatyanaPerfectFor");
   return (
-    <div className={css.card}>
-      <div className={css.header}>
-        <span className={css.icon}>✓</span>
-        <h2 className={css.title}>{t("title")}</h2>
-      </div>
+    <div className={css.section}>
+      <div className={css.card}>
+      <h2 className={css.title}>{t("title")}</h2>
 
       <ul className={css.list}>
         <li className={css.item}>
@@ -127,15 +125,18 @@ export default function PerfectForSection() {
           <span>{t("privateEvents")}</span>
         </li>
       </ul>
+      </div>
 
-      <button onClick={() => setIsOpen(true)} className={css.bookBtn}>{t("requestAvailability")}</button>
+      <div className={css.action}>
+        <button onClick={() => setIsOpen(true)} className={css.bookBtn}>
+          {t("requestAvailability")}
+        </button>
 
-      <p className={css.text}>
-      {t("description")}
-      </p>
+        <p className={css.text}>{t("description")}</p>
+      </div>
    
       {isOpen && (
-        <Modal onClose={closeModal}>
+        <Modal onClose={closeModal} labelledBy="performance-modal-title">
           <ContactManagerForm onClose={closeModal} />
         </Modal>
       )}
